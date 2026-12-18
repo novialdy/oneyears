@@ -13,26 +13,27 @@
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Background hidup: blob warna mengalir + partikel lembut -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="blob blob-4"></div>
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="light-sweep"></div>
     <div class="particles" id="particles"></div>
   </div>
 
   <main class="page">
     <article class="card" id="letterCard">
-      <header class="header reveal" style="--delay: 0.1s;">
+      <div class="card-glow" aria-hidden="true"></div>
+
+      <header class="header reveal" style="--delay: 0.08s;">
         <span class="badge">1st Year Milestone</span>
         <h1>Wedding Anniversary <span class="sparkle">✨</span></h1>
         <p class="date">22 Juni 2025</p>
@@ -43,33 +44,33 @@
       </div>
 
       <section class="letter">
-        <p class="salutation reveal" style="--delay: 0.6s;">
+        <p class="salutation reveal" style="--delay: 0.65s;">
           Untuk istriku yang terindah,
         </p>
 
-        <p class="reveal" style="--delay: 1.0s;">
+        <p class="reveal" style="--delay: 1.15s;">
           Satu tahun yang luar biasa kita jalani bersama. Setiap hari bersamamu adalah anugerah yang tak ternilai. Terima kasih karena telah menjadi <strong>pasangan yang penuh kasih, sahabat yang tak tergantikan, dan belahan jiwaku yang selalu memberi semangat.</strong>
         </p>
 
-        <p class="reveal" style="--delay: 1.7s;">
+        <p class="reveal" style="--delay: 1.95s;">
           Setahun bersamamu terasa begitu cepat—mungkin karena setiap harinya bersamamu adalah anugerah. Dan di tahun pertama ini, Tuhan menghadiahi kita sesuatu yang begitu indah: putra kecil kita yang baru lahir dua minggu lalu. Lahirnya dia adalah bukti cinta kita.
         </p>
 
-        <p class="reveal" style="--delay: 2.4s;">
+        <p class="reveal" style="--delay: 2.75s;">
           Aku bersyukur bisa menjalani kehidupan ini denganmu. Semoga perjalanan cinta kita ini terus berkembang dan membawa kebahagiaan yang lebih besar di tahun-tahun berikutnya.
         </p>
 
-        <p class="highlight reveal" style="--delay: 3.1s;">
+        <p class="highlight reveal" style="--delay: 3.55s;">
           Selamat satu tahun pernikahan, cintaku. Aku mencintaimu sekarang dan selamanya.
         </p>
       </section>
 
-      <footer class="signature reveal" style="--delay: 3.8s;">
+      <footer class="signature reveal" style="--delay: 4.35s;">
         <p class="closing">Dengan seluruh cintaku,</p>
         <p class="name">Rizky Novialdy</p>
       </footer>
 
-      <div class="actions reveal" style="--delay: 4.3s;">
+      <div class="actions reveal" style="--delay: 4.95s;">
         <button type="button" class="replay-btn" id="replayBtn">
           ↻ Putar Ulang Ucapan
         </button>
@@ -78,31 +79,47 @@
   </main>
 
   <script>
-    // Partikel kilau & hati lembut di background
     const particlesContainer = document.getElementById("particles");
-    const symbols = ["✦", "♥", "•", "✧"];
-    for (let i = 0; i < 22; i++) {
-      const el = document.createElement("span");
-      el.className = "particle";
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.animationDuration = 10 + Math.random() * 14 + "s";
-      el.style.animationDelay = Math.random() * 10 + "s";
-      el.style.fontSize = 10 + Math.random() * 14 + "px";
-      el.style.opacity = 0.25 + Math.random() * 0.45;
-      particlesContainer.appendChild(el);
+    const glyphs = ["♥", "✦", "✧", "●"];
+
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      p.textContent = glyphs[i % glyphs.length];
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = 9 + Math.random() * 11 + "s";
+      p.style.animationDelay = -(Math.random() * 12) + "s";
+      p.style.fontSize = 11 + Math.random() * 15 + "px";
+      p.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+      particlesContainer.appendChild(p);
     }
 
-    // Tombol putar ulang animasi teks muncul satu-satu
     const replayBtn = document.getElementById("replayBtn");
     const reveals = document.querySelectorAll(".reveal");
-    replayBtn.addEventListener("click", () => {
+
+    function runReveal() {
       reveals.forEach((el) => {
-        el.style.animation = "none";
-        el.offsetHeight; // trigger reflow
-        el.style.animation = "";
+        el.classList.remove("is-visible");
+        void el.offsetWidth;
+        const delayMs = parseFloat(getComputedStyle(el).getPropertyValue("--delay") || "0") * 1000;
+        window.setTimeout(() => el.classList.add("is-visible"), delayMs);
       });
-    });
+    }
+
+    let timers = [];
+    function scheduleReveal() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
+      reveals.forEach((el) => {
+        el.classList.remove("is-visible");
+        const delaySec = parseFloat(el.style.getPropertyValue("--delay") || "0");
+        const id = setTimeout(() => el.classList.add("is-visible"), delaySec * 1000);
+        timers.push(id);
+      });
+    }
+
+    scheduleReveal();
+    replayBtn.addEventListener("click", scheduleReveal);
   </script>
 </body>
 </html>
