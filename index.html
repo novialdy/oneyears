@@ -17,74 +17,91 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100vh; overflow-x: hidden; }
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      color: #fff8fc;
-      line-height: 1.85;
-      background:
-        radial-gradient(circle at 15% 20%, #ff2e7e 0%, transparent 45%),
-        radial-gradient(circle at 85% 18%, #ff9a1f 0%, transparent 42%),
-        radial-gradient(circle at 80% 85%, #7b2cbf 0%, transparent 48%),
-        linear-gradient(135deg, #2b0b3f 0%, #5c1248 50%, #261447 100%);
-      background-size: 180% 180%;
-      animation: bgShift 16s ease-in-out infinite alternate;
-    }
-    @keyframes bgShift {
-      0% { background-position: 0% 20%; }
-      50% { background-position: 100% 70%; }
-      100% { background-position: 30% 100%; }
-    }
-    .aurora-stage { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(55px); mix-blend-mode: screen; opacity: 0.7; }
-    .orb-pink { width: 440px; height: 440px; background: #ff4d94; top: -100px; left: -90px; animation: moveA 13s ease-in-out infinite alternate; }
-    .orb-gold { width: 400px; height: 400px; background: #ff9a1f; top: 18%; right: -110px; animation: moveB 15s ease-in-out infinite alternate; }
-    .orb-violet { width: 480px; height: 480px; background: #9d4edd; bottom: -140px; left: 15%; animation: moveA 18s ease-in-out infinite alternate-reverse; }
-    @keyframes moveA { to { transform: translate(90px, 75px) scale(1.18); } }
-    @keyframes moveB { to { transform: translate(-100px, 95px) scale(1.15); } }
+   
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100vh; overflow-x: hidden; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: #fff8fc;
+    line-height: 1.92;
+    background:
+      radial-gradient(circle at 15% 20%, #ff2e7e 0%, transparent 45%),
+      radial-gradient(circle at 85% 18%, #ff9a1f 0%, transparent 42%),
+      radial-gradient(circle at 80% 85%, #7b2cbf 0%, transparent 48%),
+      linear-gradient(135deg, #2b0b3f 0%, #5c1248 50%, #261447 100%);
+    background-size: 180% 180%;
+    animation: bgShift 16s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift {
+    0% { background-position: 0% 20%; }
+    50% { background-position: 100% 70%; }
+    100% { background-position: 30% 100%; }
+  }
+  .aurora-stage { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); mix-blend-mode: screen; opacity: 0.72; }
+  .orb-pink { width: 460px; height: 460px; background: #ff4d94; top: -100px; left: -90px; animation: moveA 13s ease-in-out infinite alternate; }
+  .orb-gold { width: 420px; height: 420px; background: #ff9a1f; top: 18%; right: -110px; animation: moveB 15s ease-in-out infinite alternate; }
+  .orb-violet { width: 500px; height: 500px; background: #9d4edd; bottom: -140px; left: 15%; animation: moveA 18s ease-in-out infinite alternate-reverse; }
+  @keyframes moveA { to { transform: translate(95px, 75px) scale(1.18); } }
+  @keyframes moveB { to { transform: translate(-105px, 95px) scale(1.15); } }
 
-    .page { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
-    .card {
-      width: 100%; max-width: 720px; padding: 48px 42px 38px; border-radius: 30px;
-      background: linear-gradient(155deg, rgba(36, 12, 52, 0.78), rgba(88, 20, 72, 0.68));
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(255, 210, 238, 0.35);
-      box-shadow: 0 28px 80px rgba(16, 3, 29, 0.55);
-    }
-    .header { text-align: center; }
-    .badge {
-      display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #240826;
-      background: linear-gradient(90deg, #ffd166, #ff7eb3, #8ecae6);
-    }
-    h1 {
-      margin: 14px 0 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15;
-      background: linear-gradient(90deg, #fff, #ffd166, #ff85b3, #fff);
-      background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: shimmer 7s linear infinite;
-    }
-    @keyframes shimmer { to { background-position: 220% center; } }
-    .date { margin: 10px 0 0; color: #ffd6eb; font-weight: 600; }
-    .divider { text-align: center; margin: 24px 0 28px; color: #ff85b3; font-size: 20px; }
-    .letter p { margin: 0 0 1.25em; font-size: 17px; }
-    .salutation { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 22px; color: #ffd166; }
-    .letter strong { color: #fff; background: rgba(255, 77, 148, 0.45); padding: 2px 7px; border-radius: 7px; }
-    .highlight {
-      padding: 18px 22px; border-radius: 18px; border-left: 4px solid #ffd166;
-      background: rgba(255, 77, 148, 0.24); font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 20px;
-    }
-    .signature { margin-top: 30px; text-align: right; }
-    .closing { margin: 0; color: #f3c4dc; }
-    .name { margin: 4px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 26px; color: #ffd166; }
-    .actions { margin-top: 28px; text-align: center; }
-    .replay-btn {
-      border: 0; cursor: pointer; padding: 11px 24px; border-radius: 999px; font-weight: 700; color: #210726;
-      background: linear-gradient(90deg, #ffd166, #ff5ca8, #72efdd);
-    }
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    @media (max-width: 600px) { .card { padding: 32px 20px 28px; border-radius: 22px; } }
+  .page { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 18px; }
+  .card {
+    width: 100%; max-width: 720px; padding: 54px 46px 46px; border-radius: 32px;
+    background: linear-gradient(155deg, rgba(36, 12, 52, 0.58), rgba(88, 20, 72, 0.48));
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 210, 238, 0.36);
+    box-shadow: 0 28px 80px rgba(16, 3, 29, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .header { text-align: center; }
+  .badge {
+    display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #240826;
+    background: linear-gradient(90deg, #ffd166, #ff7eb3, #8ecae6);
+    box-shadow: 0 8px 22px rgba(255, 126, 179, 0.32);
+  }
+  h1 {
+    margin: 14px 0 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15;
+    background: linear-gradient(90deg, #fff, #ffd166, #ff85b3, #fff);
+    background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 220% center; } }
+  .date { margin: 10px 0 0; color: #ffd6eb; font-weight: 600; }
+  .divider { text-align: center; margin: 26px 0 32px; color: #ff85b3; font-size: 20px; text-shadow: 0 0 14px rgba(255, 133, 179, 0.7); }
+  .letter p { margin: 0 0 1.4em; font-size: 17px; }
+  .salutation { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 22px; color: #ffd166; }
+  .letter strong { color: #fff; background: rgba(255, 77, 148, 0.38); padding: 2px 8px; border-radius: 8px; }
+  .highlight {
+    margin-top: 8px; padding: 20px 24px; border-radius: 20px; border-left: 4px solid #ffd166;
+    background: linear-gradient(120deg, rgba(255, 77, 148, 0.24), rgba(157, 78, 221, 0.16));
+    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 20px;
+  }
+  .signature { margin-top: 38px; text-align: right; }
+  .closing { margin: 0; color: #f3c4dc; }
+  .name { margin: 6px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 26px; color: #ffd166; }
+  .actions { margin-top: 34px; text-align: center; }
+  .replay-btn {
+    border: 0; cursor: pointer; padding: 12px 26px; border-radius: 999px; font-weight: 700; color: #210726;
+    background: linear-gradient(90deg, #ffd166, #ff7eb3, #8ecae6);
+    background-size: 200% auto;
+    box-shadow: 0 10px 26px rgba(255, 126, 179, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.45s ease;
+  }
+  .replay-btn:hover {
+    transform: translateY(-2px);
+    background-position: right center;
+    box-shadow: 0 14px 32px rgba(255, 209, 102, 0.42);
+  }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 600px) {
+    .page { padding: 32px 14px; }
+    .card { padding: 36px 22px 32px; border-radius: 24px; }
+    .signature { margin-top: 30px; }
+    .actions { margin-top: 26px; }
+  }
+
   </style>
 </head>
 <body>
