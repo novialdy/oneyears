@@ -278,7 +278,7 @@
 </head>
 <body>
   <div class="top-controls">
-    <button id="theme-toggle" class="icon-btn" type="button">Mode Senja</button>
+    <button id="theme-toggle" class="icon-btn" type="button">Mode Sore</button>
   </div>
 
   <main class="page">
@@ -369,14 +369,14 @@
       setTimeout(playReveal, 300);
     });
 
-    // Mode Senja / Terang
+    // Mode Sore / Terang
     const themeToggle = document.getElementById('theme-toggle');
     const root = document.documentElement;
     const savedTheme = localStorage.getItem('annivTheme') || 'light';
 
     function applyTheme(theme) {
       root.setAttribute('data-theme', theme);
-      themeToggle.textContent = theme === 'dark' ? 'Mode Pagi' : 'Mode Senja';
+      themeToggle.textContent = theme === 'dark' ? 'Mode Pagi' : 'Mode Sore';
     }
 
     applyTheme(savedTheme);
