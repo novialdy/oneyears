@@ -1,167 +1,403 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Wedding Anniversary</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satu Tahun Perjalanan &bull; Wedding Anniversary</title>
 
-  <meta property="og:title" content="Wedding Anniversary" />
-  <meta property="og:description" content="What an amazing year we've shared together. Each day with you is a priceless gift" />
-  <meta property="og:image" content="https://scontent.fcgk4-5.fna.fbcdn.net/v/t39.30808-6/512159053_577342715421414_7516469559685327491_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHuJD0JpfF_69bpC41vfAG0-2yKqzE3GIz7bIqrMTcYjPvu444MJdLt8bZ0L3yAFKRIgQbJ9Vp1U1GCe0iwDL24&_nc_ohc=jvrZT-BPGkQQ7kNvwHjyQtd&_nc_oc=AdkSooJuZ5scVuqxCOt8OqznLjS8rFkyb5dqvpc_zLr-D1MRXhcRXxDvBputiPPwrAU&_nc_zt=23&_nc_ht=scontent.fcgk4-5.fna&_nc_gid=Rbx_7n2Y0ZXRXdwPZHFkzQ&oh=00_AfPcXgF7-XuWaYrm69DqoerEc-EYCHlbUZlTBFrAJhzitg&oe=685D6AAA" />
-  <meta property="og:url" content="https://novialdy.github.io/oneyears/" />
-  <meta property="og:type" content="article" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:title" content="Satu Tahun Perjalanan • Wedding Anniversary">
+  <meta property="og:description" content="Untuk istriku yang terindah, merayakan satu tahun pernikahan dan kehadiran putra kecil kita.">
+  <meta property="og:url" content="https://novialdy.github.io/oneyears/">
+  <meta property="og:type" content="article">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <style>
-   
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100vh; overflow-x: hidden; }
-  body {
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    color: #fff8fc;
-    line-height: 1.92;
-    background:
-      radial-gradient(circle at 15% 20%, #ff2e7e 0%, transparent 45%),
-      radial-gradient(circle at 85% 18%, #ff9a1f 0%, transparent 42%),
-      radial-gradient(circle at 80% 85%, #7b2cbf 0%, transparent 48%),
-      linear-gradient(135deg, #2b0b3f 0%, #5c1248 50%, #261447 100%);
-    background-size: 180% 180%;
-    animation: bgShift 16s ease-in-out infinite alternate;
-  }
-  @keyframes bgShift {
-    0% { background-position: 0% 20%; }
-    50% { background-position: 100% 70%; }
-    100% { background-position: 30% 100%; }
-  }
-  .aurora-stage { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .orb { position: absolute; border-radius: 50%; filter: blur(60px); mix-blend-mode: screen; opacity: 0.72; }
-  .orb-pink { width: 460px; height: 460px; background: #ff4d94; top: -100px; left: -90px; animation: moveA 13s ease-in-out infinite alternate; }
-  .orb-gold { width: 420px; height: 420px; background: #ff9a1f; top: 18%; right: -110px; animation: moveB 15s ease-in-out infinite alternate; }
-  .orb-violet { width: 500px; height: 500px; background: #9d4edd; bottom: -140px; left: 15%; animation: moveA 18s ease-in-out infinite alternate-reverse; }
-  @keyframes moveA { to { transform: translate(95px, 75px) scale(1.18); } }
-  @keyframes moveB { to { transform: translate(-105px, 95px) scale(1.15); } }
+    :root {
+      --bg-paper: #f6f1e7;
+      --bg-paper-deep: #ede4d3;
+      --ink: #2c2620;
+      --ink-muted: #6e6357;
+      --accent: #8c6a4a;
+      --border: rgba(44, 38, 32, 0.14);
+      --card-bg: rgba(255, 252, 246, 0.65);
+    }
 
-  .page { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 18px; }
-  .card {
-    width: 100%; max-width: 720px; padding: 54px 46px 46px; border-radius: 32px;
-    background: linear-gradient(155deg, rgba(36, 12, 52, 0.58), rgba(88, 20, 72, 0.48));
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border: 1.5px solid rgba(255, 210, 238, 0.36);
-    box-shadow: 0 28px 80px rgba(16, 3, 29, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  }
-  .header { text-align: center; }
-  .badge {
-    display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase; color: #240826;
-    background: linear-gradient(90deg, #ffd166, #ff7eb3, #8ecae6);
-    box-shadow: 0 8px 22px rgba(255, 126, 179, 0.32);
-  }
-  h1 {
-    margin: 14px 0 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15;
-    background: linear-gradient(90deg, #fff, #ffd166, #ff85b3, #fff);
-    background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmer 7s linear infinite;
-  }
-  @keyframes shimmer { to { background-position: 220% center; } }
-  .date { margin: 10px 0 0; color: #ffd6eb; font-weight: 600; }
-  .divider { text-align: center; margin: 26px 0 32px; color: #ff85b3; font-size: 20px; text-shadow: 0 0 14px rgba(255, 133, 179, 0.7); }
-  .letter p { margin: 0 0 1.4em; font-size: 17px; }
-  .salutation { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 22px; color: #ffd166; }
-  .letter strong { color: #fff; background: rgba(255, 77, 148, 0.38); padding: 2px 8px; border-radius: 8px; }
-  .highlight {
-    margin-top: 8px; padding: 20px 24px; border-radius: 20px; border-left: 4px solid #ffd166;
-    background: linear-gradient(120deg, rgba(255, 77, 148, 0.24), rgba(157, 78, 221, 0.16));
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 20px;
-  }
-  .signature { margin-top: 38px; text-align: right; }
-  .closing { margin: 0; color: #f3c4dc; }
-  .name { margin: 6px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 26px; color: #ffd166; }
-  .actions { margin-top: 34px; text-align: center; }
-  .replay-btn {
-    border: 0; cursor: pointer; padding: 12px 26px; border-radius: 999px; font-weight: 700; color: #210726;
-    background: linear-gradient(90deg, #ffd166, #ff7eb3, #8ecae6);
-    background-size: 200% auto;
-    box-shadow: 0 10px 26px rgba(255, 126, 179, 0.35);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.45s ease;
-  }
-  .replay-btn:hover {
-    transform: translateY(-2px);
-    background-position: right center;
-    box-shadow: 0 14px 32px rgba(255, 209, 102, 0.42);
-  }
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
-  .reveal.is-visible { opacity: 1; transform: translateY(0); }
-  @media (max-width: 600px) {
-    .page { padding: 32px 14px; }
-    .card { padding: 36px 22px 32px; border-radius: 24px; }
-    .signature { margin-top: 30px; }
-    .actions { margin-top: 26px; }
-  }
+    [data-theme="dark"] {
+      --bg-paper: #171512;
+      --bg-paper-deep: #211d18;
+      --ink: #e8dfd1;
+      --ink-muted: #a69885;
+      --accent: #c9a67e;
+      --border: rgba(232, 223, 209, 0.16);
+      --card-bg: rgba(33, 29, 24, 0.72);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(201, 166, 126, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(140, 106, 74, 0.12), transparent 45%),
+        linear-gradient(180deg, var(--bg-paper) 0%, var(--bg-paper-deep) 100%);
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    /* Tekstur kertas halus */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(var(--ink) 0.6px, transparent 0.6px);
+      background-size: 14px 14px;
+      z-index: 0;
+    }
+
+    .top-controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      font-family: 'Newsreader', serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px 88px;
+      text-align: center;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 36px;
+    }
+
+    .date-stamp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .ornament {
+      width: 120px;
+      height: 18px;
+      margin: 18px auto 0;
+      color: var(--accent);
+      opacity: 0.75;
+    }
+
+    /* Bingkai Art Print */
+    .art-frame {
+      margin: 0 auto 44px;
+      padding: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 18px 42px rgba(44, 38, 32, 0.08);
+      max-width: 600px;
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-paper-deep);
+    }
+
+    .art-caption {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    /* Area Sajak / Puisi */
+    .poem {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: clamp(1.05rem, 2.4vw, 1.18rem);
+      line-height: 2;
+      letter-spacing: 0.01em;
+    }
+
+    .salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .stanza {
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stanza.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stanza p {
+      margin: 0;
+    }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 30px;
+    }
+
+    .closing-line {
+      font-style: italic;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+    }
+
+    .signature .name {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 500;
+      font-style: italic;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    /* Tombol Aksi Penutup */
+    .actions {
+      margin-top: 48px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Newsreader', serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hug-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hug-count {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 72px 20px 72px;
+      }
+      .art-frame {
+        padding: 8px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="aurora-stage" aria-hidden="true">
-    <div class="orb orb-pink"></div>
-    <div class="orb orb-gold"></div>
-    <div class="orb orb-violet"></div>
+  <div class="top-controls">
+    <button id="theme-toggle" class="icon-btn" type="button">Mode Senja</button>
   </div>
 
   <main class="page">
-    <article class="card">
-      <header class="header reveal" data-delay="80">
-        <span class="badge">1st Year Milestone</span>
-        <h1>Wedding Anniversary ✨</h1>
-        <p class="date">22 Juni 2025</p>
-      </header>
+    <header class="header">
+      <p class="date-stamp">22 Juni 2024 &mdash; 22 Juni 2025</p>
+      <h1>Satu Tahun Perjalanan &bull; Wedding Anniversary</h1>
+      <svg class="ornament" viewBox="0 0 120 18" fill="none" aria-hidden="true">
+        <path d="M4 9H46M74 9H116" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+        <circle cx="60" cy="9" r="3" stroke="currentColor" stroke-width="0.9"/>
+      </svg>
+    </header>
 
-      <div class="divider reveal" data-delay="350">♥</div>
+    <figure class="art-frame">
+      <!-- Ganti src dengan nama file ilustrasi art yang kamu upload ke repo (misal: art-anniversary.jpg) -->
+      <img src="art-anniversary.jpg" alt="Ilustrasi rumah kecil yang hangat di waktu senja">
+      <figcaption class="art-caption">Ilustrasi: Satu Tahun, dan Rumah Kecil Kita</figcaption>
+    </figure>
 
-      <section class="letter">
-        <p class="salutation reveal" data-delay="650">Untuk istriku yang terindah,</p>
-        <p class="reveal" data-delay="1150">
-          Satu tahun yang luar biasa kita jalani bersama. Setiap hari bersamamu adalah anugerah yang tak ternilai. Terima kasih karena telah menjadi <strong>pasangan yang penuh kasih, sahabat yang tak tergantikan, dan belahan jiwaku yang selalu memberi semangat.</strong>
-        </p>
-        <p class="reveal" data-delay="1900">
-          Setahun bersamamu terasa begitu cepat—mungkin karena setiap harinya bersamamu adalah anugerah. Dan di tahun pertama ini, Tuhan menghadiahi kita sesuatu yang begitu indah: putra kecil kita yang baru lahir dua minggu lalu. Lahirnya dia adalah bukti cinta kita.
-        </p>
-        <p class="reveal" data-delay="2650">
-          Aku bersyukur bisa menjalani kehidupan ini denganmu. Semoga perjalanan cinta kita ini terus berkembang dan membawa kebahagiaan yang lebih besar di tahun-tahun berikutnya.
-        </p>
-        <p class="highlight reveal" data-delay="3400">
-          Selamat satu tahun pernikahan, cintaku. Aku mencintaimu sekarang dan selamanya.
-        </p>
-      </section>
+    <article class="poem" id="poem">
+      <p class="salutation stanza">Untuk istriku yang terindah,</p>
 
-      <footer class="signature reveal" data-delay="4150">
-        <p class="closing">Dengan seluruh cintaku,</p>
-        <p class="name">Rizky Novialdy</p>
-      </footer>
+      <div class="stanza">
+        <p>Satu tahun yang luar biasa kita jalani bersama.</p>
+        <p>Setiap hari bersamamu adalah anugerah yang tak ternilai.</p>
+        <p>Terima kasih karena telah menjadi pasangan yang penuh kasih,</p>
+        <p>sahabat yang tak tergantikan, dan belahan jiwaku yang selalu memberi semangat.</p>
+      </div>
 
-      <div class="actions reveal" data-delay="4700">
-        <button type="button" class="replay-btn" id="replayBtn">↻ Putar Ulang Ucapan</button>
+      <div class="divider stanza" aria-hidden="true"></div>
+
+      <div class="stanza">
+        <p>Setahun bersamamu terasa begitu cepat&mdash;</p>
+        <p>mungkin karena setiap harinya bersamamu adalah anugerah.</p>
+        <p>Dan di tahun pertama ini, Tuhan menghadiahi kita sesuatu yang begitu indah:</p>
+        <p>putra kecil kita yang baru lahir dua minggu lalu.</p>
+        <p>Lahirnya dia adalah bukti cinta kita.</p>
+      </div>
+
+      <div class="divider stanza" aria-hidden="true"></div>
+
+      <div class="stanza">
+        <p>Aku bersyukur bisa menjalani kehidupan ini denganmu.</p>
+        <p>Semoga perjalanan cinta kita ini terus berkembang</p>
+        <p>dan membawa kebahagiaan yang lebih besar di tahun-tahun berikutnya.</p>
+      </div>
+
+      <div class="stanza closing-line">
+        <p>Selamat satu tahun pernikahan, cintaku.</p>
+        <p>Aku mencintaimu sekarang dan selamanya.</p>
+      </div>
+
+      <div class="signature stanza">
+        Dengan seluruh cintaku,
+        <span class="name">Rizky Novialdy</span>
       </div>
     </article>
+
+    <footer class="actions">
+      <button id="replay-btn" class="btn" type="button">&#8635; Putar Ulang Ucapan</button>
+      <button id="hug-btn" class="btn hug-btn" type="button">
+        <span>&#9829;</span> Kirim Pelukan <span id="hug-count" class="hug-count">0</span>
+      </button>
+    </footer>
   </main>
 
   <script>
-    const items = document.querySelectorAll(".reveal");
+    // Animasi reveal bertahap per bait
+    const stanzas = document.querySelectorAll('.stanza');
     let timers = [];
-    function play() {
+
+    function playReveal() {
       timers.forEach(clearTimeout);
       timers = [];
-      items.forEach((el) => {
-        el.classList.remove("is-visible");
-        const delay = Number(el.dataset.delay || 0);
-        timers.push(setTimeout(() => el.classList.add("is-visible"), delay));
+      stanzas.forEach((el) => el.classList.remove('visible'));
+
+      stanzas.forEach((el, index) => {
+        const t = setTimeout(() => {
+          el.classList.add('visible');
+        }, 260 + index * 480);
+        timers.push(t);
       });
     }
-    play();
-    document.getElementById("replayBtn").addEventListener("click", play);
+
+    playReveal();
+
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(playReveal, 300);
+    });
+
+    // Mode Senja / Terang
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('annivTheme') || 'light';
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? 'Mode Pagi' : 'Mode Senja';
+    }
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('annivTheme', next);
+    });
+
+    // Tombol Kirim Pelukan (counter lokal)
+    const hugKey = 'annivHugCount';
+    const hugCountEl = document.getElementById('hug-count');
+    let hugCount = parseInt(localStorage.getItem(hugKey) || '0', 10);
+    hugCountEl.textContent = Number.isNaN(hugCount) ? 0 : hugCount;
+
+    document.getElementById('hug-btn').addEventListener('click', () => {
+      hugCount = (Number.isNaN(hugCount) ? 0 : hugCount) + 1;
+      hugCountEl.textContent = hugCount;
+      localStorage.setItem(hugKey, String(hugCount));
+    });
   </script>
 </body>
 </html>
